@@ -32,8 +32,10 @@ main.o: main.cpp
 
 install: all
 	${MKDIR} -p ${DESTDIR}${PREFIX}/bin
+	${MKDIR} -p ${DESTDIR}${PREFIX}/include/fsom
 	${MKDIR} -p ${DESTDIR}${PREFIX}/lib
 	${INSTALL} ${BIN} ${DESTDIR}${PREFIX}/bin
+	${INSTALL} *.h ${DESTDIR}${PREFIX}/include/fsom
 	${INSTALL} ${LIB} ${DESTDIR}${PREFIX}/lib
 
 install-strip: install
