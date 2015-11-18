@@ -1,13 +1,25 @@
 
+# Use ?= to allow overriding from env or command-line
 CXX ?=		g++
 CXXFLAGS ?=	-w -O3 -pipe -fomit-frame-pointer -ffast-math
+AR ?=		ar
+MKDIR ?=	mkdir
+STRIP ?=	strip
+DESTDIR ?=	stage
+PREFIX ?=	/usr/local
 
-OBJS =	fsom.o split.o main.o
+BIN =	fsom
+LIB =	libfsom.a
+OBJS =	fsom.o split.o
+MAIN =	main.o
 
-all:	fsom
+all:	${BIN} ${LIB}
 
-fsom:	${OBJS}
-	${CXX} -o fsom ${OBJS} -lm
+${BIN}:	${OBJS} ${MAIN}
+	${CXX} -o fsom ${OBJS} ${MAIN} -lm
+
+${LIB}:	${OBJS}
+	${AR} -rs ${LIB} ${OBJS}
 
 fsom.o:	fsom.c
 	${CXX} ${CXXFLAGS} -c fsom.c
@@ -18,5 +30,14 @@ split.o: split.cpp
 main.o: main.cpp
 	${CXX} ${CXXFLAGS} -c main.cpp
 
+install: all
+	${MKDIR} -p ${DESTDIR}${PREFIX}/bin
+	${MKDIR} -p ${DESTDIR}${PREFIX}/lib
+	${INSTALL} ${BIN} ${DESTDIR}${PREFIX}/bin
+	${INSTALL} ${LIB} ${DESTDIR}${PREFIX}/lib
+
+install-strip:
+	${STRIP} ${DESTDIR}${PREFIX}/bin/${BIN}
+
 clean:
-	rm -f *.o fsom
+	rm -rf *.o ${BIN} ${LIB} ${DESTDIR}
