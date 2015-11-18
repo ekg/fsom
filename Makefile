@@ -36,7 +36,7 @@ install: all
 	${INSTALL} ${BIN} ${DESTDIR}${PREFIX}/bin
 	${INSTALL} ${LIB} ${DESTDIR}${PREFIX}/lib
 
-install-strip:
+install-strip: install
 	${STRIP} ${DESTDIR}${PREFIX}/bin/${BIN}
 
 clean:
